@@ -1,0 +1,34 @@
+{
+  "name": "smart-sticky-notes",
+  "version": "1.0.0",
+  "description": "A context-aware sticky notes Chrome extension with markdown support and cloud sync",
+  "author": "Your Name",
+  "license": "MIT",
+  "keywords": [
+    "chrome-extension",
+    "sticky-notes",
+    "markdown",
+    "productivity",
+    "note-taking"
+  ],
+  "scripts": {
+    "info": "echo 'This extension uses CDN links for Tailwind CSS and Marked.js. No build process required!'"
+  },
+  "dependencies": {},
+  "devDependencies": {},
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "smart-sticky-notes@example.com"
+    }
+  },
+  "notes": {
+    "tailwind": "Using Tailwind CSS Play CDN - https://cdn.tailwindcss.com",
+    "marked": "Using Marked.js from jsDelivr CDN - https://cdn.jsdelivr.net/npm/marked/marked.min.js",
+    "chrome_apis": [
+      "sidePanel - For persistent side panel UI",
+      "storage.sync - For cross-device note synchronization",
+      "tabs - For capturing page context",
+      "contextMenus - For right-click 'Save to Note' feature"
+    ]
+  }
+}

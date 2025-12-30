@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Icon Generator - Smart Sticky Notes</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .container {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #8b5cf6;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      color: #666;
+      margin-bottom: 30px;
+    }
+    .preview {
+      display: flex;
+      gap: 20px;
+      margin: 30px 0;
+      align-items: flex-end;
+    }
+    canvas {
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      background: white;
+    }
+    button {
+      background: linear-gradient(135deg, #8b5cf6, #ec4899);
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin: 10px 10px 10px 0;
+      transition: transform 0.2s;
+    }
+    button:hover {
+      transform: translateY(-2px);
+    }
+    .success {
+      background: #10b981;
+      padding: 15px;
+      border-radius: 8px;
+      color: white;
+      margin-top: 20px;
+      display: none;
+    }
+    .instructions {
+      background: #f0f0f0;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 20px;
+      border-left: 4px solid #8b5cf6;
+    }
+    .instructions ol {
+      margin: 10px 0;
+      padding-left: 20px;
+    }
+    .instructions li {
+      margin: 8px 0;
+    }
+    code {
+      background: #e0e0e0;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: 'Courier New', monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎨 Icon Generator</h1>
+    <p class="subtitle">Generate icons for your Smart Sticky Notes extension</p>
+
+    <div class="preview">
+      <div>
+        <div style="font-size: 12px; margin-bottom: 5px;">16x16</div>
+        <canvas id="canvas16" width="16" height="16"></canvas>
+      </div>
+      <div>
+        <div style="font-size: 12px; margin-bottom: 5px;">48x48</div>
+        <canvas id="canvas48" width="48" height="48"></canvas>
+      </div>
+      <div>
+        <div style="font-size: 12px; margin-bottom: 5px;">128x128</div>
+        <canvas id="canvas128" width="128" height="128"></canvas>
+      </div>
+    </div>
+
+    <button onclick="generateAllIcons()">✨ Generate & Download All Icons</button>
+    <button onclick="location.reload()" style="background: #6b7280;">🔄 Regenerate</button>
+
+    <div id="success" class="success">
+      ✅ All icons downloaded! Check your Downloads folder for 3 PNG files.
+    </div>
+
+    <div class="instructions">
+      <strong>📋 Next Steps:</strong>
+      <ol>
+        <li>Click "Generate & Download All Icons" above</li>
+        <li>Three PNG files will be downloaded to your Downloads folder</li>
+        <li>Move these files to the <code>icons/</code> folder in your extension directory</li>
+        <li>The files should be named: <code>icon16.png</code>, <code>icon48.png</code>, <code>icon128.png</code></li>
+        <li>Go to <code>chrome://extensions/</code> and load your extension!</li>
+      </ol>
+    </div>
+  </div>
+
+  <script>
+    // Generate a sticky note icon on canvas
+    function generateIcon(canvas, size) {
+      const ctx = canvas.getContext('2d');
+
+      // Create gradient background
+      const gradient = ctx.createLinearGradient(0, 0, 0, size);
+      gradient.addColorStop(0, '#8b5cf6');
+      gradient.addColorStop(1, '#ec4899');
+      ctx.fillStyle = gradient;
+      ctx.fillRect(0, 0, size, size);
+
+      // Draw sticky note
+      const margin = Math.max(2, size / 8);
+      const noteWidth = size - (margin * 2);
+      const noteHeight = size - (margin * 2);
+      const cornerRadius = Math.max(1, size / 16);
+
+      // White rounded rectangle
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.roundRect(margin, margin, noteWidth, noteHeight, cornerRadius);
+      ctx.fill();
+
+      // Border
+      ctx.strokeStyle = '#d0d0d0';
+      ctx.lineWidth = Math.max(1, size / 32);
+      ctx.stroke();
+
+      // Draw lines on note (for larger sizes)
+      if (size >= 48) {
+        ctx.strokeStyle = '#e0e0e0';
+        ctx.lineWidth = Math.max(1, size / 64);
+
+        const lineMargin = margin + size / 8;
+        const lineSpacing = size / 8;
+        const lineCount = size >= 128 ? 3 : 2;
+
+        for (let i = 0; i < lineCount; i++) {
+          const y = margin + lineMargin + (i * lineSpacing);
+          if (y < size - margin - lineMargin) {
+            ctx.beginPath();
+            ctx.moveTo(margin + lineMargin, y);
+            ctx.lineTo(size - margin - lineMargin, y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Add a small fold effect on top-right corner (for larger sizes)
+      if (size >= 48) {
+        const foldSize = size / 6;
+        ctx.fillStyle = '#f5f5f5';
+        ctx.beginPath();
+        ctx.moveTo(size - margin - foldSize, margin);
+        ctx.lineTo(size - margin, margin);
+        ctx.lineTo(size - margin, margin + foldSize);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = '#d0d0d0';
+        ctx.lineWidth = Math.max(1, size / 64);
+        ctx.stroke();
+      }
+    }
+
+    // Generate all icons on page load
+    window.onload = function() {
+      generateIcon(document.getElementById('canvas16'), 16);
+      generateIcon(document.getElementById('canvas48'), 48);
+      generateIcon(document.getElementById('canvas128'), 128);
+    };
+
+    // Download a canvas as PNG
+    function downloadCanvas(canvas, filename) {
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    // Generate and download all icons
+    function generateAllIcons() {
+      // Small delay between downloads to ensure all files are saved
+      downloadCanvas(document.getElementById('canvas16'), 'icon16.png');
+      setTimeout(() => {
+        downloadCanvas(document.getElementById('canvas48'), 'icon48.png');
+      }, 300);
+      setTimeout(() => {
+        downloadCanvas(document.getElementById('canvas128'), 'icon128.png');
+      }, 600);
+
+      // Show success message
+      setTimeout(() => {
+        document.getElementById('success').style.display = 'block';
+      }, 1000);
+    }
+  </script>
+</body>
+</html>

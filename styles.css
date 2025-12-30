@@ -1,0 +1,675 @@
+/* Smart Sticky Notes - Complete Styles */
+
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #8b5cf6;
+  --secondary: #ec4899;
+  --gray-50: #f9fafb;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #d1d5db;
+  --gray-400: #9ca3af;
+  --gray-500: #6b7280;
+  --gray-600: #4b5563;
+  --gray-700: #374151;
+  --gray-800: #1f2937;
+  --gray-900: #111827;
+}
+
+html, body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--gray-50);
+  color: var(--gray-900);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Dark mode */
+body.dark {
+  background-color: var(--gray-900);
+  color: var(--gray-100);
+}
+
+/* Header styles */
+header {
+  background-color: white;
+  padding: 1rem;
+  border-bottom: 1px solid var(--gray-200);
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+body.dark header {
+  background-color: var(--gray-800);
+  border-bottom-color: var(--gray-700);
+}
+
+/* Title */
+h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 0.75rem;
+}
+
+/* Flexbox utilities */
+.flex {
+  display: flex;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.items-start {
+  align-items: flex-start;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.flex-1 {
+  flex: 1;
+}
+
+.flex-shrink-0 {
+  flex-shrink: 0;
+}
+
+.gap-2 {
+  gap: 0.5rem;
+}
+
+/* Buttons */
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+
+#toggleDarkMode {
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+}
+
+#toggleDarkMode:hover {
+  background-color: var(--gray-100);
+}
+
+body.dark #toggleDarkMode:hover {
+  background-color: var(--gray-700);
+}
+
+/* Search bar */
+.relative {
+  position: relative;
+}
+
+#searchInput {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  padding-left: 2.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--gray-300);
+  background-color: var(--gray-50);
+  outline: none;
+  transition: all 0.2s;
+}
+
+#searchInput:focus {
+  ring: 2px;
+  ring-color: var(--primary);
+  border-color: var(--primary);
+}
+
+body.dark #searchInput {
+  background-color: var(--gray-700);
+  border-color: var(--gray-600);
+  color: var(--gray-100);
+}
+
+.absolute {
+  position: absolute;
+}
+
+.left-3 {
+  left: 0.75rem;
+}
+
+.top-2\.5 {
+  top: 0.625rem;
+}
+
+.text-gray-400 {
+  color: var(--gray-400);
+}
+
+/* SVG icons */
+svg {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.w-5 {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.w-4 {
+  width: 1rem;
+  height: 1rem;
+}
+
+.w-6 {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.w-16 {
+  width: 4rem;
+  height: 4rem;
+}
+
+.h-5 {
+  height: 1.25rem;
+}
+
+.h-4 {
+  height: 1rem;
+}
+
+.h-6 {
+  height: 1.5rem;
+}
+
+.h-16 {
+  height: 4rem;
+}
+
+/* Main content */
+main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+}
+
+.space-y-3 > * + * {
+  margin-top: 0.75rem;
+}
+
+/* Empty state */
+#emptyState {
+  text-center;
+  padding: 3rem 0;
+  color: var(--gray-500);
+}
+
+body.dark #emptyState {
+  color: var(--gray-400);
+}
+
+.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.mb-4 {
+  margin-bottom: 1rem;
+}
+
+.mb-2 {
+  margin-bottom: 0.5rem;
+}
+
+.mb-3 {
+  margin-bottom: 0.75rem;
+}
+
+.opacity-50 {
+  opacity: 0.5;
+}
+
+.text-lg {
+  font-size: 1.125rem;
+}
+
+.text-sm {
+  font-size: 0.875rem;
+}
+
+.text-xs {
+  font-size: 0.75rem;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.font-semibold {
+  font-weight: 600;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+/* Note form */
+#newNoteForm {
+  background-color: #e0f2fe; /* Light blue to match notes */
+  border-top: 1px solid var(--gray-200);
+  padding: 1rem;
+}
+
+body.dark #newNoteForm {
+  background-color: #1e3a5f; /* Dark blue for dark mode */
+  border-top-color: var(--gray-700);
+}
+
+.hidden {
+  display: none !important;
+}
+
+#noteContent {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--gray-300);
+  background-color: var(--gray-50);
+  outline: none;
+  resize: none;
+  font-family: inherit;
+}
+
+#noteContent:focus {
+  border-color: var(--primary);
+  ring: 2px;
+  ring-color: var(--primary);
+}
+
+body.dark #noteContent {
+  background-color: var(--gray-700);
+  border-color: var(--gray-600);
+  color: var(--gray-100);
+}
+
+/* Buttons */
+#linkToPageBtn {
+  flex: 1;
+  padding: 0.5rem 1rem;
+  background-color: var(--gray-200);
+  border-radius: 0.5rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+#linkToPageBtn:hover {
+  background-color: var(--gray-300);
+}
+
+body.dark #linkToPageBtn {
+  background-color: var(--gray-700);
+}
+
+body.dark #linkToPageBtn:hover {
+  background-color: var(--gray-600);
+}
+
+#linkToPageBtn.bg-primary {
+  background-color: var(--primary) !important;
+  color: white !important;
+}
+
+#saveNoteBtn {
+  flex: 1;
+  padding: 0.5rem 1rem;
+  background-color: var(--primary);
+  color: white;
+  border-radius: 0.5rem;
+  font-weight: 500;
+}
+
+#saveNoteBtn:hover {
+  background-color: #7c3aed;
+}
+
+#cancelNote {
+  color: var(--gray-500);
+}
+
+#cancelNote:hover {
+  color: var(--gray-700);
+}
+
+body.dark #cancelNote:hover {
+  color: var(--gray-300);
+}
+
+/* Page info */
+#pageInfo {
+  font-size: 0.75rem;
+  color: var(--gray-500);
+  padding: 0.5rem;
+  background-color: var(--gray-100);
+  border-radius: 0.375rem;
+}
+
+body.dark #pageInfo {
+  color: var(--gray-400);
+  background-color: var(--gray-700);
+}
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Floating action button */
+#addNoteBtn {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 3.5rem;
+  height: 3.5rem;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  border-radius: 50%;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+#addNoteBtn:hover {
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+  transform: scale(1.1);
+}
+
+/* Note cards */
+.bg-white {
+  background-color: #e0f2fe; /* Light blue - sky-100 */
+}
+
+body.dark .bg-white {
+  background-color: #1e3a5f; /* Dark blue for dark mode */
+}
+
+.rounded-lg {
+  border-radius: 0.5rem;
+}
+
+.shadow-sm {
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+.hover\:shadow-md:hover {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.border {
+  border: 1px solid var(--gray-200);
+}
+
+body.dark .border {
+  border-color: var(--gray-700);
+}
+
+.border-t {
+  border-top: 1px solid var(--gray-200);
+}
+
+body.dark .border-t {
+  border-top-color: var(--gray-700);
+}
+
+.p-4 {
+  padding: 1rem;
+}
+
+.p-2 {
+  padding: 0.5rem;
+}
+
+.p-1 {
+  padding: 0.25rem;
+}
+
+.mt-3 {
+  margin-top: 0.75rem;
+}
+
+.pt-3 {
+  padding-top: 0.75rem;
+}
+
+.ml-2 {
+  margin-left: 0.5rem;
+}
+
+.transition-shadow {
+  transition: box-shadow 0.2s;
+}
+
+.transition-colors {
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.transition-all {
+  transition: all 0.2s;
+}
+
+/* Links and text colors */
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.text-primary {
+  color: var(--primary);
+}
+
+.text-gray-500 {
+  color: var(--gray-500);
+}
+
+body.dark .text-gray-500 {
+  color: var(--gray-400);
+}
+
+.text-gray-400 {
+  color: var(--gray-400);
+}
+
+.text-red-500 {
+  color: #ef4444;
+}
+
+.hover\:text-red-500:hover {
+  color: #ef4444;
+}
+
+.hover\:text-primary:hover {
+  color: var(--primary);
+}
+
+.text-white {
+  color: white;
+}
+
+/* Prose (markdown content) */
+.prose {
+  max-width: none;
+  color: var(--gray-900);
+}
+
+body.dark .prose {
+  color: var(--gray-100);
+}
+
+.prose p {
+  margin: 0.5em 0;
+}
+
+.prose h1, .prose h2, .prose h3 {
+  font-weight: 600;
+  margin: 0.75em 0 0.5em;
+}
+
+body.dark .prose h1,
+body.dark .prose h2,
+body.dark .prose h3 {
+  color: var(--gray-100);
+}
+
+.prose h1 {
+  font-size: 1.5em;
+}
+
+.prose h2 {
+  font-size: 1.25em;
+}
+
+.prose h3 {
+  font-size: 1.1em;
+}
+
+.prose ul, .prose ol {
+  margin: 0.5em 0;
+  padding-left: 1.5em;
+}
+
+.prose li {
+  margin: 0.25em 0;
+}
+
+.prose code {
+  background-color: var(--gray-100);
+  padding: 0.2em 0.4em;
+  border-radius: 3px;
+  font-size: 0.9em;
+  font-family: 'Courier New', monospace;
+}
+
+body.dark .prose code {
+  background-color: var(--gray-700);
+  color: var(--gray-100);
+}
+
+.prose pre {
+  background-color: var(--gray-100);
+  padding: 0.75em;
+  border-radius: 5px;
+  overflow-x: auto;
+  margin: 0.5em 0;
+}
+
+body.dark .prose pre {
+  background-color: var(--gray-800);
+}
+
+.prose blockquote {
+  padding-left: 1em;
+  border-left: 3px solid var(--gray-300);
+  margin: 0.5em 0;
+  font-style: italic;
+  color: var(--gray-600);
+}
+
+body.dark .prose blockquote {
+  border-left-color: var(--gray-600);
+  color: var(--gray-400);
+}
+
+.prose a {
+  color: var(--primary);
+}
+
+.prose strong {
+  font-weight: 600;
+}
+
+body.dark .prose strong {
+  color: var(--gray-100);
+}
+
+.max-w-none {
+  max-width: none;
+}
+
+.prose-sm {
+  font-size: 0.875rem;
+}
+
+.max-w-\[200px\] {
+  max-width: 200px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gray-300);
+  border-radius: 4px;
+}
+
+body.dark ::-webkit-scrollbar-thumb {
+  background: var(--gray-600);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gray-400);
+}
+
+body.dark ::-webkit-scrollbar-thumb:hover {
+  background: var(--gray-500);
+}
+
+/* Animations */
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(139, 92, 246, 0);
+  }
+}
+
+#addNoteBtn {
+  animation: pulse 2s infinite;
+}

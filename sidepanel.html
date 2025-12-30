@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Sticky Notes</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="marked.min.js"></script>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="flex items-center justify-between mb-3">
+      <h1>Smart Sticky Notes</h1>
+      <button id="toggleDarkMode">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="relative">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search notes by content or URL..."
+      >
+      <svg class="w-5 h-5 absolute left-3 top-2.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+      </svg>
+    </div>
+  </header>
+
+  <!-- Notes List -->
+  <main id="notesList">
+    <!-- Notes will be dynamically inserted here -->
+    <div id="emptyState">
+      <svg class="w-16 h-16 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+      </svg>
+      <p class="text-lg font-medium">No notes yet</p>
+      <p class="text-sm">Click the + button to create your first note</p>
+    </div>
+  </main>
+
+  <!-- New Note Form (Hidden by default) -->
+  <div id="newNoteForm" class="hidden">
+    <div class="flex items-center justify-between">
+      <h3 class="font-semibold text-lg">New Note</h3>
+      <button id="cancelNote">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <textarea
+      id="noteContent"
+      placeholder="Write your note here... (Markdown supported)"
+      rows="6"
+    ></textarea>
+
+    <div class="flex items-center gap-2">
+      <button id="linkToPageBtn" class="flex-1">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+        </svg>
+        Link to Current Page
+      </button>
+      <button id="saveNoteBtn" class="flex-1">
+        Save Note
+      </button>
+    </div>
+
+    <div id="pageInfo" class="hidden">
+      <div class="font-semibold truncate" id="pageTitle"></div>
+      <div class="truncate" id="pageUrl"></div>
+    </div>
+  </div>
+
+  <!-- Floating Action Button -->
+  <button id="addNoteBtn">
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+    </svg>
+  </button>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
